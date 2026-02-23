@@ -1,0 +1,243 @@
+/* 像素动画效果 */
+
+/* ==================== 像素抖动效果 ==================== */
+@keyframes pixel-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 0); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, 2px); }
+}
+
+.pixel-shake:hover {
+  animation: pixel-shake 0.3s ease-in-out;
+}
+
+/* ==================== 像素淡入效果 ==================== */
+@keyframes pixel-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pixel-fade-in {
+  animation: pixel-fade-in 0.4s ease-out;
+}
+
+/* ==================== 像素滑入效果 ==================== */
+@keyframes pixel-slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pixel-slide-up {
+  animation: pixel-slide-up 0.3s ease-out;
+}
+
+@keyframes pixel-slide-left {
+  0% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.pixel-slide-left {
+  animation: pixel-slide-left 0.3s ease-out;
+}
+
+/* ==================== 像素脉冲效果 ==================== */
+@keyframes pixel-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pixel-pulse {
+  animation: pixel-pulse 1s ease-in-out infinite;
+}
+
+/* ==================== 扫描线效果 (复古 CRT) ==================== */
+.pixel-scanlines {
+  position: relative;
+}
+
+.pixel-scanlines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==================== 像素闪烁效果 ==================== */
+@keyframes pixel-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.pixel-blink {
+  animation: pixel-blink 1s step-end infinite;
+}
+
+/* ==================== 像素光标闪烁 ==================== */
+@keyframes cursor-blink {
+  0%, 100% { border-color: var(--pixel-accent); }
+  50% { border-color: transparent; }
+}
+
+.pixel-cursor {
+  border-right: 3px solid var(--pixel-accent);
+  animation: cursor-blink 0.8s step-end infinite;
+}
+
+/* ==================== 像素弹跳效果 ==================== */
+@keyframes pixel-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.pixel-bounce {
+  animation: pixel-bounce 0.5s ease-in-out;
+}
+
+/* ==================== 像素旋转加载 ==================== */
+@keyframes pixel-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.pixel-spin {
+  animation: pixel-spin 1s linear infinite;
+}
+
+/* ==================== 像素进度条动画 ==================== */
+@keyframes pixel-progress-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.pixel-progress--indeterminate .pixel-progress__bar {
+  width: 50% !important;
+  animation: pixel-progress-indeterminate 1.5s ease-in-out infinite;
+}
+
+/* ==================== 像素故障效果 ==================== */
+@keyframes pixel-glitch {
+  0%, 100% {
+    transform: translate(0);
+    filter: none;
+  }
+  20% {
+    transform: translate(-2px, 2px);
+    filter: hue-rotate(90deg);
+  }
+  40% {
+    transform: translate(2px, -2px);
+    filter: hue-rotate(180deg);
+  }
+  60% {
+    transform: translate(-2px, -2px);
+    filter: hue-rotate(270deg);
+  }
+  80% {
+    transform: translate(2px, 2px);
+    filter: hue-rotate(360deg);
+  }
+}
+
+.pixel-glitch:hover {
+  animation: pixel-glitch 0.3s ease-in-out;
+}
+
+/* ==================== 像素心跳效果 ==================== */
+@keyframes pixel-heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+}
+
+.pixel-heartbeat {
+  animation: pixel-heartbeat 1s ease-in-out infinite;
+}
+
+/* ==================== 像素打字机效果 ==================== */
+@keyframes pixel-typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.pixel-typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: pixel-typewriter 2s steps(20) forwards;
+}
+
+/* ==================== 像素波纹效果 ==================== */
+@keyframes pixel-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.pixel-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--pixel-primary);
+  transform: translate(-50%, -50%);
+  animation: pixel-ripple 1s ease-out infinite;
+}
+
+/* ==================== 像素悬浮效果 ==================== */
+.pixel-float {
+  animation: pixel-float 3s ease-in-out infinite;
+}
+
+@keyframes pixel-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

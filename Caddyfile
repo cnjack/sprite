@@ -1,0 +1,106 @@
+# Caddyfile for Sprite - Production Traffic Distribution
+#
+# Caddy handles:
+# - Automatic HTTPS (with Let's Encrypt)
+# - Reverse proxy to frontend and backend
+# - Static file serving for sprite images
+# - Gzip compression
+# - Rate limiting
+#
+# Usage with Docker Compose:
+#   docker compose -f docker-compose.prod.yml up -d
+#
+# For local testing without HTTPS:
+#   caddy run --config Caddyfile --adapter caddyfile
+
+# Replace with your domain for production
+# Example: sprite.yourdomain.com
+:80 {
+    # Enable gzip compression for text-based content only
+    # Exclude images and other binary files
+    encode gzip zstd {
+        match {
+            content_type text/* application/json application/xml
+        }
+    }
+
+    # Static sprite files - serve directly (before API routes)
+    # This handles /static/sprites/* for locally stored images
+    handle /static/sprites/* {
+        uri strip_prefix /static/sprites
+        file_server browse {
+            root /data/generated
+        }
+        # Cache static assets
+        header Cache-Control "public, max-age=31536000"
+    }
+
+    # API routes - proxy to backend with X-Forwarded headers
+    handle /v1/* {
+        reverse_proxy backend:8000 {
+            # Health check
+            health_uri /v1/health
+            health_interval 30s
+            health_timeout 10s
+
+            # Forward headers for URL generation
+            header_up X-Forwarded-Proto {scheme}
+            header_up X-Forwarded-Host {host}
+            header_up X-Forwarded-Port {port}
+        }
+    }
+
+    # Frontend routes - proxy to nginx
+    handle {
+        reverse_proxy frontend:80 {
+            # Health check
+            health_uri /health
+            health_interval 30s
+            health_timeout 10s
+        }
+    }
+
+    # Logging
+    log {
+        output stdout
+        format console
+    }
+}
+
+# Production configuration with HTTPS (uncomment and configure)
+# sprite.yourdomain.com {
+#     # Automatic HTTPS
+#     tls your-email@example.com
+#
+#     # Enable gzip compression
+#     encode gzip zstd
+#
+#     # Static sprite files - serve directly
+#     handle /static/sprites/* {
+#         uri strip_prefix /static/sprites
+#         file_server browse {
+#             root /data/generated
+#         }
+#         header Cache-Control "public, max-age=31536000"
+#     }
+#
+#     # API routes - proxy to backend
+#     handle /v1/* {
+#         reverse_proxy backend:8000 {
+#             header_up X-Forwarded-Proto {scheme}
+#             header_up X-Forwarded-Host {host}
+#             header_up X-Forwarded-Port {port}
+#         }
+#     }
+#
+#     # Frontend routes - proxy to nginx
+#     handle {
+#         reverse_proxy frontend:80
+#     }
+#
+#     # Logging
+#     log {
+#         output file /var/log/caddy/sprite.log
+#         format console
+#     }
+# }

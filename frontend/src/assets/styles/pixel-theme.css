@@ -1,0 +1,94 @@
+/* 像素主题 - PICO-8 风格调色板 */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  /* 像素主题颜色 */
+  --pixel-bg-dark: #1a1c2c;
+  --pixel-bg-medium: #333c57;
+  --pixel-bg-light: #566c86;
+
+  --pixel-primary: #29adff;
+  --pixel-secondary: #00e436;
+  --pixel-accent: #ffec27;
+  --pixel-danger: #ff004d;
+  --pixel-warning: #ffcc00;
+
+  --pixel-text: #fff1e8;
+  --pixel-text-muted: #7e8b97;
+
+  --pixel-border: #5f574f;
+  --pixel-shadow: #000000;
+
+  /* 像素尺寸 */
+  --pixel-border-width: 4px;
+  --pixel-unit: 4px;
+}
+
+/* 全局样式 */
+* {
+  box-sizing: border-box;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 12px;
+  background-color: var(--pixel-bg-dark);
+  color: var(--pixel-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: none;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* 像素字体 */
+.font-pixel {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+}
+
+/* 禁用文本抗锯齿 */
+.pixelated-text {
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: none;
+  text-rendering: optimizeSpeed;
+}
+
+/* 确保图像像素化 */
+img, canvas, video {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pixel-bg-dark);
+  border: 2px solid var(--pixel-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pixel-bg-light);
+  border: 2px solid var(--pixel-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pixel-primary);
+}
+
+/* 选中文本样式 */
+::selection {
+  background: var(--pixel-primary);
+  color: var(--pixel-text);
+}

@@ -1,0 +1,435 @@
+/* 像素风格组件样式 */
+
+/* ==================== 像素卡片 ==================== */
+.pixel-card {
+  background: var(--pixel-bg-medium);
+  border: var(--pixel-border-width) solid var(--pixel-border);
+  padding: 16px;
+  position: relative;
+  box-shadow:
+    4px 4px 0 0 var(--pixel-shadow),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.05);
+}
+
+.pixel-card__header {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--pixel-border);
+}
+
+.pixel-card__footer {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 2px solid var(--pixel-border);
+}
+
+/* ==================== 像素按钮 ==================== */
+.pixel-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background: var(--pixel-primary);
+  color: var(--pixel-text);
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow:
+    0 4px 0 0 #1a6b9a,
+    4px 0 0 0 #1a6b9a,
+    4px 4px 0 0 #104a6b;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pixel-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    0 6px 0 0 #1a6b9a,
+    6px 0 0 0 #1a6b9a,
+    6px 6px 0 0 #104a6b;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    0 2px 0 0 #1a6b9a,
+    2px 0 0 0 #1a6b9a,
+    2px 2px 0 0 #104a6b;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow:
+    0 4px 0 0 #1a6b9a,
+    4px 0 0 0 #1a6b9a,
+    4px 4px 0 0 #104a6b;
+}
+
+/* 按钮变体 */
+.pixel-btn--secondary {
+  background: var(--pixel-secondary);
+  box-shadow:
+    0 4px 0 0 #008c2a,
+    4px 0 0 0 #008c2a,
+    4px 4px 0 0 #006b1f;
+}
+
+.pixel-btn--secondary:hover {
+  box-shadow:
+    0 6px 0 0 #008c2a,
+    6px 0 0 0 #008c2a,
+    6px 6px 0 0 #006b1f;
+}
+
+.pixel-btn--danger {
+  background: var(--pixel-danger);
+  box-shadow:
+    0 4px 0 0 #b30036,
+    4px 0 0 0 #b30036,
+    4px 4px 0 0 #800028;
+}
+
+.pixel-btn--danger:hover {
+  box-shadow:
+    0 6px 0 0 #b30036,
+    6px 0 0 0 #b30036,
+    6px 6px 0 0 #800028;
+}
+
+.pixel-btn--accent {
+  background: var(--pixel-accent);
+  color: var(--pixel-bg-dark);
+  box-shadow:
+    0 4px 0 0 #c9a800,
+    4px 0 0 0 #c9a800,
+    4px 4px 0 0 #967d00;
+}
+
+.pixel-btn--accent:hover {
+  box-shadow:
+    0 6px 0 0 #c9a800,
+    6px 0 0 0 #c9a800,
+    6px 6px 0 0 #967d00;
+}
+
+/* ==================== 像素输入框 ==================== */
+.pixel-input {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background: var(--pixel-bg-dark);
+  color: var(--pixel-text);
+  border: var(--pixel-border-width) solid var(--pixel-border);
+  padding: 10px 14px;
+  width: 100%;
+  caret-color: var(--pixel-accent);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.pixel-input::placeholder {
+  color: var(--pixel-text-muted);
+}
+
+.pixel-input:focus {
+  border-color: var(--pixel-primary);
+}
+
+.pixel-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==================== 像素选择框 ==================== */
+.pixel-select {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background: var(--pixel-bg-dark);
+  color: var(--pixel-text);
+  border: var(--pixel-border-width) solid var(--pixel-border);
+  padding: 10px 14px;
+  width: 100%;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff1e8' d='M2 4l4 4 4-4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.pixel-select:focus {
+  border-color: var(--pixel-primary);
+}
+
+.pixel-select option {
+  background: var(--pixel-bg-dark);
+  color: var(--pixel-text);
+  padding: 8px;
+}
+
+/* ==================== 像素文本域 ==================== */
+.pixel-textarea {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background: var(--pixel-bg-dark);
+  color: var(--pixel-text);
+  border: var(--pixel-border-width) solid var(--pixel-border);
+  padding: 10px 14px;
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  caret-color: var(--pixel-accent);
+  outline: none;
+}
+
+.pixel-textarea:focus {
+  border-color: var(--pixel-primary);
+}
+
+/* ==================== 像素模态框 ==================== */
+.pixel-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.pixel-modal {
+  background: var(--pixel-bg-medium);
+  border: var(--pixel-border-width) solid var(--pixel-border);
+  padding: 20px;
+  min-width: 320px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow:
+    8px 8px 0 0 var(--pixel-shadow);
+}
+
+.pixel-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--pixel-border);
+}
+
+.pixel-modal__close {
+  background: transparent;
+  border: none;
+  color: var(--pixel-text);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.pixel-modal__close:hover {
+  color: var(--pixel-danger);
+}
+
+/* ==================== 像素徽章 ==================== */
+.pixel-badge {
+  display: inline-block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 4px 8px;
+  border: 2px solid var(--pixel-border);
+  text-transform: uppercase;
+}
+
+.pixel-badge--success {
+  background: var(--pixel-secondary);
+  color: var(--pixel-text);
+}
+
+.pixel-badge--warning {
+  background: var(--pixel-warning);
+  color: var(--pixel-bg-dark);
+}
+
+.pixel-badge--danger {
+  background: var(--pixel-danger);
+  color: var(--pixel-text);
+}
+
+.pixel-badge--info {
+  background: var(--pixel-primary);
+  color: var(--pixel-text);
+}
+
+/* ==================== 像素进度条 ==================== */
+.pixel-progress {
+  background: var(--pixel-bg-dark);
+  border: var(--pixel-border-width) solid var(--pixel-border);
+  height: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pixel-progress__bar {
+  height: 100%;
+  background: var(--pixel-primary);
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.pixel-progress__text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--pixel-text);
+  text-shadow: 1px 1px 0 var(--pixel-shadow);
+}
+
+/* ==================== 像素表格 ==================== */
+.pixel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+}
+
+.pixel-table th,
+.pixel-table td {
+  padding: 12px;
+  text-align: left;
+  border: 2px solid var(--pixel-border);
+}
+
+.pixel-table th {
+  background: var(--pixel-bg-light);
+  color: var(--pixel-text);
+  text-transform: uppercase;
+}
+
+.pixel-table tr:nth-child(even) {
+  background: var(--pixel-bg-medium);
+}
+
+.pixel-table tr:nth-child(odd) {
+  background: var(--pixel-bg-dark);
+}
+
+.pixel-table tr:hover {
+  background: var(--pixel-bg-light);
+}
+
+/* ==================== 像素标签页 ==================== */
+.pixel-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 4px solid var(--pixel-border);
+}
+
+.pixel-tab {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  padding: 10px 16px;
+  background: var(--pixel-bg-dark);
+  border: 2px solid var(--pixel-border);
+  border-bottom: none;
+  color: var(--pixel-text-muted);
+  cursor: pointer;
+  margin-bottom: -4px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pixel-tab:hover {
+  background: var(--pixel-bg-medium);
+  color: var(--pixel-text);
+}
+
+.pixel-tab--active {
+  background: var(--pixel-bg-medium);
+  color: var(--pixel-primary);
+  border-color: var(--pixel-primary);
+  border-bottom: 4px solid var(--pixel-bg-medium);
+}
+
+/* ==================== 像素工具提示 ==================== */
+.pixel-tooltip {
+  position: relative;
+}
+
+.pixel-tooltip__content {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--pixel-bg-dark);
+  color: var(--pixel-text);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 8px 12px;
+  border: 2px solid var(--pixel-border);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+  z-index: 100;
+  margin-bottom: 8px;
+}
+
+.pixel-tooltip:hover .pixel-tooltip__content {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==================== 像素加载动画 ==================== */
+.pixel-loader {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  position: relative;
+}
+
+.pixel-loader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--pixel-primary);
+  animation: pixel-loader 1s infinite;
+}
+
+@keyframes pixel-loader {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(16px, 0);
+  }
+  50% {
+    transform: translate(16px, 16px);
+  }
+  75% {
+    transform: translate(0, 16px);
+  }
+}
+
+/* 加载文字动画 */
+.pixel-loading-text::after {
+  content: '.';
+  animation: pixel-dots 1s infinite;
+}
+
+@keyframes pixel-dots {
+  0%, 20% { content: '.'; }
+  40% { content: '..'; }
+  60%, 100% { content: '...'; }
+}
